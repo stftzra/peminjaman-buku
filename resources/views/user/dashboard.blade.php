@@ -1,167 +1,153 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container-fluid">
+<div class="p-6">
     <!-- Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold text-dark mb-1">Dashboard User</h2>
-            <p class="text-muted mb-0">Selamat datang, {{ auth()->user()->name }}! </p>
-        </div>
-        <div class="text-end">
-            <div class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">
-                <i class="bi bi-calendar3 me-1"></i>{{ now()->format('d F Y') }}
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Dashboard User</h1>
+                <p class="text-gray-600">Selamat datang, {{ auth()->user()->name }}!</p>
+            </div>
+            <div class="flex items-center bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-200">
+                <i class="bi bi-calendar3 text-blue-600 mr-2"></i>
+                <span class="text-gray-700 font-medium">{{ now()->format('d F Y') }}</span>
             </div>
         </div>
     </div>
 
     <!-- Stats Cards -->
-    <div class="row g-4 mb-4">
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-semibold mb-1">Sedang Dipinjam</h6>
-                            <h2 class="fw-bold mb-0 text-primary">{{ $stats['active_borrowings'] }}</h2>
-                            <small class="text-muted">Buku aktif</small>
-                        </div>
-                        <div class="bg-gradient-primary p-3 rounded-4">
-                            <i class="bi bi-book-fill text-white fs-3"></i>
-                        </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Sedang Dipinjam -->
+        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium mb-1">Sedang Dipinjam</p>
+                        <p class="text-4xl font-bold text-blue-600 mb-1">{{ $stats['active_borrowings'] }}</p>
+                        <p class="text-gray-400 text-xs">Buku aktif</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-4 rounded-2xl shadow-lg">
+                        <i class="bi bi-book-fill text-white text-2xl"></i>
                     </div>
                 </div>
-                <div class="position-absolute top-0 end-0 p-2 opacity-25">
-                    <i class="bi bi-book text-primary" style="font-size: 4rem;"></i>
-                </div>
             </div>
+            <div class="h-1.5 bg-gradient-to-r from-blue-500 to-blue-600"></div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-semibold mb-1">Belum Disetujui</h6>
-                            <h2 class="fw-bold mb-0 text-warning">{{ $stats['pending_borrowings'] }}</h2>
-                            <small class="text-muted">Menunggu admin</small>
-                        </div>
-                        <div class="bg-gradient-warning p-3 rounded-4">
-                            <i class="bi bi-clock text-white fs-3"></i>
-                        </div>
+        <!-- Belum Disetujui -->
+        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium mb-1">Belum Disetujui</p>
+                        <p class="text-4xl font-bold text-amber-600 mb-1">{{ $stats['pending_borrowings'] }}</p>
+                        <p class="text-gray-400 text-xs">Menunggu admin</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-500 to-amber-600 p-4 rounded-2xl shadow-lg">
+                        <i class="bi bi-clock text-white text-2xl"></i>
                     </div>
                 </div>
-                <div class="position-absolute top-0 end-0 p-2 opacity-25">
-                    <i class="bi bi-hourglass-split text-warning" style="font-size: 4rem;"></i>
-                </div>
             </div>
+            <div class="h-1.5 bg-gradient-to-r from-amber-500 to-amber-600"></div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-semibold mb-1">Menunggu Pengembalian</h6>
-                            <h2 class="fw-bold mb-0 text-info">{{ $stats['return_requested'] }}</h2>
-                            <small class="text-muted">Ajukan pengembalian</small>
-                        </div>
-                        <div class="bg-gradient-info p-3 rounded-4">
-                            <i class="bi bi-arrow-return-left text-white fs-3"></i>
-                        </div>
+        <!-- Menunggu Pengembalian -->
+        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium mb-1">Menunggu Pengembalian</p>
+                        <p class="text-4xl font-bold text-cyan-600 mb-1">{{ $stats['return_requested'] }}</p>
+                        <p class="text-gray-400 text-xs">Ajukan pengembalian</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-cyan-500 to-cyan-600 p-4 rounded-2xl shadow-lg">
+                        <i class="bi bi-arrow-return-left text-white text-2xl"></i>
                     </div>
                 </div>
-                <div class="position-absolute top-0 end-0 p-2 opacity-25">
-                    <i class="bi bi-arrow-left-right text-info" style="font-size: 4rem;"></i>
-                </div>
             </div>
+            <div class="h-1.5 bg-gradient-to-r from-cyan-500 to-cyan-600"></div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <h6 class="text-muted fw-semibold mb-1">Total Denda</h6>
-                            <h2 class="fw-bold mb-0 text-danger">Rp {{ number_format($stats['total_fines'],0,',','.') }}</h2>
-                            <small class="text-muted">Belum dibayar</small>
-                        </div>
-                        <div class="bg-gradient-danger p-3 rounded-4">
-                            <i class="bi bi-wallet2 text-white fs-3"></i>
-                        </div>
+        <!-- Total Denda -->
+        <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden hover:shadow-lg hover:scale-105 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-medium mb-1">Total Denda</p>
+                        <p class="text-4xl font-bold text-red-600 mb-1">Rp {{ number_format($stats['total_fines'],0,',','.') }}</p>
+                        <p class="text-gray-400 text-xs">Belum dibayar</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-500 to-red-600 p-4 rounded-2xl shadow-lg">
+                        <i class="bi bi-wallet2 text-white text-2xl"></i>
                     </div>
                 </div>
-                <div class="position-absolute top-0 end-0 p-2 opacity-25">
-                    <i class="bi bi-cash text-danger" style="font-size: 4rem;"></i>
-                </div>
             </div>
+            <div class="h-1.5 bg-gradient-to-r from-red-500 to-red-600"></div>
         </div>
     </div>
 
     <!-- Main Content -->
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-0 py-3">
-                    <h5 class="fw-bold mb-0 text-dark">
-                        <i class="bi bi-book me-2 text-primary"></i>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div class="lg:col-span-2">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-2.5 rounded-xl mr-3 shadow-lg">
+                            <i class="bi bi-book text-white"></i>
+                        </div>
                         Buku Sedang Dipinjam
-                    </h5>
-                </div>
-                <div class="card-body">
+                    </h3>
                     @if($activeBorrowings->count() > 0)
-                        <div class="table-responsive">
-                            <table class="table table-hover">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
                                 <thead>
-                                    <tr>
-                                        <th class="border-0 text-muted small fw-semibold">Judul Buku</th>
-                                        <th class="border-0 text-muted small fw-semibold">Tanggal Pinjam</th>
-                                        <th class="border-0 text-muted small fw-semibold">Tenggat</th>
-                                        <th class="border-0 text-muted small fw-semibold">Status</th>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left text-sm font-semibold text-gray-500 pb-3">Judul Buku</th>
+                                        <th class="text-left text-sm font-semibold text-gray-500 pb-3">Tanggal Pinjam</th>
+                                        <th class="text-left text-sm font-semibold text-gray-500 pb-3">Tenggat</th>
+                                        <th class="text-left text-sm font-semibold text-gray-500 pb-3">Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($activeBorrowings as $borrowing)
-                                        <tr class="border-0">
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-3" 
+                                        <tr class="border-b border-gray-100 last:border-0">
+                                            <td class="py-4">
+                                                <div class="flex items-center">
+                                                    <div class="bg-blue-100 rounded-full flex items-center justify-center mr-3" 
                                                          style="width: 40px; height: 40px;">
-                                                        <i class="bi bi-book text-primary"></i>
+                                                        <i class="bi bi-book text-blue-600"></i>
                                                     </div>
                                                     <div>
-                                                        <div class="fw-bold text-dark">{{ $borrowing->buku->judul }}</div>
-                                                        <div class="text-muted small">{{ $borrowing->buku->pengarang }}</div>
+                                                        <div class="font-bold text-gray-900">{{ $borrowing->buku->judul }}</div>
+                                                        <div class="text-gray-500 text-sm">{{ $borrowing->buku->pengarang }}</div>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td>
-                                                <div class="text-dark">{{ $borrowing->borrow_date->format('d M Y') }}</div>
-                                                <div class="text-muted small">{{ $borrowing->borrow_date->format('H:i') }}</div>
+                                            <td class="py-4">
+                                                <div class="text-gray-900">{{ $borrowing->borrow_date->format('d M Y') }}</div>
+                                                <div class="text-gray-500 text-sm">{{ $borrowing->borrow_date->format('H:i') }}</div>
                                             </td>
-                                            <td>
-                                                <div class="{{ $borrowing->due_date < now() ? 'text-danger fw-bold' : 'text-dark' }}">
+                                            <td class="py-4">
+                                                <div class="{{ $borrowing->due_date < now() ? 'text-red-600 font-bold' : 'text-gray-900' }}">
                                                     {{ $borrowing->due_date->format('d M Y') }}
                                                 </div>
                                                 @if($borrowing->due_date < now())
-                                                    <div class="text-danger small">
+                                                    <div class="text-red-600 text-sm">
                                                         <i class="bi bi-exclamation-triangle"></i> Terlambat
                                                     </div>
                                                 @endif
                                             </td>
-                                            <td>
+                                            <td class="py-4">
                                                 @if($borrowing->isOverdue())
-                                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill px-3">
-                                                        <i class="bi bi-exclamation-circle me-1"></i>Terlambat
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-700">
+                                                        <i class="bi bi-exclamation-circle mr-1"></i>Terlambat
                                                     </span>
                                                 @else
-                                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">
-                                                        <i class="bi bi-check-circle me-1"></i>Aktif
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-700">
+                                                        <i class="bi bi-check-circle mr-1"></i>Aktif
                                                     </span>
                                                 @endif
-                                            </td>
-                                            <td>
-                                                <small class="text-muted">Lihat halaman transaksi</small>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -169,15 +155,15 @@
                             </table>
                         </div>
                     @else
-                        <div class="text-center py-5">
-                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                        <div class="text-center py-8">
+                            <div class="bg-blue-100 rounded-full inline-flex items-center justify-center mb-4" 
                                  style="width: 80px; height: 80px;">
-                                <i class="bi bi-book text-primary fs-1"></i>
+                                <i class="bi bi-book text-blue-600 text-3xl"></i>
                             </div>
-                            <h5 class="text-muted mb-2">Belum Ada Buku Dipinjam</h5>
-                            <p class="text-muted mb-4">Anda belum meminjam buku apapun saat ini</p>
-                            <a href="{{ route('user.books') }}" class="btn btn-primary rounded-pill px-4">
-                                <i class="bi bi-search me-2"></i> Cari Buku
+                            <h5 class="text-gray-500 mb-2">Belum Ada Buku Dipinjam</h5>
+                            <p class="text-gray-400 mb-4">Anda belum meminjam buku apapun saat ini</p>
+                            <a href="{{ route('user.books') }}" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                                <i class="bi bi-search mr-2"></i> Cari Buku
                             </a>
                         </div>
                     @endif
@@ -185,56 +171,54 @@
             </div>
         </div>
 
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-0 py-3">
-                    <h5 class="fw-bold mb-0 text-dark">
-                        <i class="bi bi-clock-history me-2 text-primary"></i>
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl shadow-soft border border-gray-100">
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center">
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-2 rounded-xl mr-3 shadow-lg">
+                            <i class="bi bi-clock-history text-white"></i>
+                        </div>
                         Transaksi Terakhir
-                    </h5>
-                </div>
-                <div class="card-body">
+                    </h3>
                     @if($recentTransactions->count() > 0)
-                        <div class="list-group list-group-flush">
+                        <div class="space-y-4">
                             @foreach($recentTransactions as $transaction)
-                                <div class="list-group-item px-0 border-0">
-                                    <div class="d-flex justify-content-between align-items-start">
-                                        <div class="flex-grow-1">
-                                            <h6 class="mb-1 fw-semibold text-dark">{{ $transaction->buku->judul }}</h6>
-                                            <p class="mb-1 text-muted small">
-                                                <i class="bi bi-calendar3 me-1"></i>{{ $transaction->borrow_date->format('d M Y') }}
-                                            </p>
-                                        </div>
-                                        <span class="badge 
-                                            @if($transaction->status == 'borrowed') bg-primary-subtle text-primary border border-primary-subtle
-                                            @elseif($transaction->status == 'returned') bg-success-subtle text-success border border-success-subtle
-                                            @elseif($transaction->status == 'pending') bg-warning-subtle text-warning border border-warning-subtle
-                                            @else bg-danger-subtle text-danger border border-danger-subtle @endif rounded-pill px-3">
-                                            @if($transaction->status == 'borrowed') Dipinjam
-                                            @elseif($transaction->status == 'returned') Dikembalikan
-                                            @elseif($transaction->status == 'pending') Menunggu
-                                            @else {{ ucfirst($transaction->status) }}
-                                            @endif
-                                        </span>
+                                <div class="flex justify-between items-start pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                                    <div class="flex-1">
+                                        <h6 class="font-semibold text-gray-900 mb-1">{{ $transaction->buku->judul }}</h6>
+                                        <p class="text-gray-500 text-sm">
+                                            <i class="bi bi-calendar3 mr-1"></i>{{ $transaction->borrow_date->format('d M Y') }}
+                                        </p>
                                     </div>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium
+                                        @if($transaction->status == 'borrowed') bg-blue-100 text-blue-700
+                                        @elseif($transaction->status == 'returned') bg-green-100 text-green-700
+                                        @elseif($transaction->status == 'pending') bg-amber-100 text-amber-700
+                                        @else bg-red-100 text-red-700 @endif">
+                                        @if($transaction->status == 'borrowed') Dipinjam
+                                        @elseif($transaction->status == 'returned') Dikembalikan
+                                        @elseif($transaction->status == 'pending') Menunggu
+                                        @else {{ ucfirst($transaction->status) }}
+                                        @endif
+                                    </span>
                                 </div>
                             @endforeach
                         </div>
-                        <div class="text-center mt-3">
-                            <a href="{{ route('user.transactions') }}" class="btn btn-outline-primary rounded-pill btn-sm">
-                                <i class="bi bi-list-ul me-1"></i> Lihat Semua
+                        <div class="text-center mt-4">
+                            <a href="{{ route('user.transactions') }}" class="inline-flex items-center px-4 py-2 border-2 border-blue-200 rounded-xl text-sm font-medium text-blue-600 hover:bg-blue-50 transition-colors">
+                                <i class="bi bi-list-ul mr-1"></i> Lihat Semua
                             </a>
                         </div>
                     @else
-                        <div class="text-center py-4">
-                            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                        <div class="text-center py-6">
+                            <div class="bg-gray-100 rounded-full inline-flex items-center justify-center mb-3" 
                                  style="width: 60px; height: 60px;">
-                                <i class="bi bi-clock text-muted fs-3"></i>
+                                <i class="bi bi-clock text-gray-400 text-2xl"></i>
                             </div>
-                            <h6 class="text-muted mb-2">Belum Ada Transaksi</h6>
-                            <p class="text-muted small mb-3">Mulai pinjam buku untuk melihat riwayat</p>
-                            <a href="{{ route('user.books') }}" class="btn btn-primary rounded-pill btn-sm">
-                                <i class="bi bi-search me-1"></i> Cari Buku
+                            <h6 class="text-gray-500 mb-2">Belum Ada Transaksi</h6>
+                            <p class="text-gray-400 text-sm mb-3">Mulai pinjam buku untuk melihat riwayat</p>
+                            <a href="{{ route('user.books') }}" class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl text-sm font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                                <i class="bi bi-search mr-1"></i> Cari Buku
                             </a>
                         </div>
                     @endif
@@ -244,89 +228,62 @@
     </div>
 
     <!-- Quick Actions -->
-    <div class="row g-4 mt-2">
-        <div class="col-12">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-0 py-3">
-                    <h5 class="fw-bold mb-0 text-dark">
-                        <i class="bi bi-grid-3x3-gap me-2 text-primary"></i>
-                        Menu Cepat
-                    </h5>
+    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-2.5 rounded-xl mr-3 shadow-lg">
+                    <i class="bi bi-grid-3x3-gap text-white"></i>
                 </div>
-                <div class="card-body">
-                    <div class="row g-3">
-                        <div class="col-md-3 col-sm-6">
-                            <a href="{{ route('user.books') }}" class="btn btn-outline-primary w-100 h-100 d-flex flex-column align-items-center justify-content-center p-4 rounded-4 text-decoration-none hover-lift">
-                                <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-3" 
-                                     style="width: 60px; height: 60px;">
-                                    <i class="bi bi-search text-primary fs-3"></i>
-                                </div>
-                                <span class="fw-semibold text-dark">Cari Buku</span>
-                                <small class="text-muted">Temukan buku yang ingin dipinjam</small>
-                            </a>
+                Menu Cepat
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="{{ route('user.books') }}" 
+                   class="block text-decoration-none group">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 text-center hover:shadow-xl hover:scale-105 transition-all duration-300 border border-blue-100 group-hover:border-blue-300">
+                        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full p-4 mb-4 mx-auto inline-flex shadow-lg" style="width: 60px; height: 60px;">
+                            <i class="bi bi-search text-white text-xl"></i>
                         </div>
-                        <div class="col-md-3 col-sm-6">
-                            <a href="{{ route('user.transactions') }}" class="btn btn-outline-success w-100 h-100 d-flex flex-column align-items-center justify-content-center p-4 rounded-4 text-decoration-none hover-lift">
-                                <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-3" 
-                                     style="width: 60px; height: 60px;">
-                                    <i class="bi bi-list-ul text-success fs-3"></i>
-                                </div>
-                                <span class="fw-semibold text-dark">Riwayat</span>
-                                <small class="text-muted">Lihat semua peminjaman</small>
-                            </a>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <a href="{{ route('user.profile') }}" class="btn btn-outline-warning w-100 h-100 d-flex flex-column align-items-center justify-content-center p-4 rounded-4 text-decoration-none hover-lift">
-                                <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-3" 
-                                     style="width: 60px; height: 60px;">
-                                    <i class="bi bi-person text-warning fs-3"></i>
-                                </div>
-                                <span class="fw-semibold text-dark">Profile</span>
-                                <small class="text-muted">Kelola informasi akun</small>
-                            </a>
-                        </div>
-                        <div class="col-md-3 col-sm-6">
-                            <a href="{{ route('logout') }}" class="btn btn-outline-danger w-100 h-100 d-flex flex-column align-items-center justify-content-center p-4 rounded-4 text-decoration-none hover-lift">
-                                <div class="bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mb-3" 
-                                     style="width: 60px; height: 60px;">
-                                    <i class="bi bi-box-arrow-right text-danger fs-3"></i>
-                                </div>
-                                <span class="fw-semibold text-dark">Logout</span>
-                                <small class="text-muted">Keluar dari sistem</small>
-                            </a>
-                        </div>
+                        <h5 class="font-bold text-gray-900 mb-1">Cari Buku</h5>
+                        <p class="text-gray-500 text-sm">Temukan buku yang ingin dipinjam</p>
                     </div>
-                </div>
+                </a>
+                
+                <a href="{{ route('user.transactions') }}" 
+                   class="block text-decoration-none group">
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 text-center hover:shadow-xl hover:scale-105 transition-all duration-300 border border-green-100 group-hover:border-green-300">
+                        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-full p-4 mb-4 mx-auto inline-flex shadow-lg" style="width: 60px; height: 60px;">
+                            <i class="bi bi-list-ul text-white text-xl"></i>
+                        </div>
+                        <h5 class="font-bold text-gray-900 mb-1">Riwayat</h5>
+                        <p class="text-gray-500 text-sm">Lihat semua peminjaman</p>
+                    </div>
+                </a>
+                
+                <a href="{{ route('user.profile') }}" 
+                   class="block text-decoration-none group">
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 text-center hover:shadow-xl hover:scale-105 transition-all duration-300 border border-amber-100 group-hover:border-amber-300">
+                        <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-full p-4 mb-4 mx-auto inline-flex shadow-lg" style="width: 60px; height: 60px;">
+                            <i class="bi bi-person text-white text-xl"></i>
+                        </div>
+                        <h5 class="font-bold text-gray-900 mb-1">Profile</h5>
+                        <p class="text-gray-500 text-sm">Kelola informasi akun</p>
+                    </div>
+                </a>
+                
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="w-full text-decoration-none group">
+                        <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl p-6 text-center hover:shadow-xl hover:scale-105 transition-all duration-300 border border-red-100 group-hover:border-red-300">
+                            <div class="bg-gradient-to-br from-red-500 to-rose-600 rounded-full p-4 mb-4 mx-auto inline-flex shadow-lg" style="width: 60px; height: 60px;">
+                                <i class="bi bi-box-arrow-right text-white text-xl"></i>
+                            </div>
+                            <h5 class="font-bold text-gray-900 mb-1">Logout</h5>
+                            <p class="text-gray-500 text-sm">Keluar dari sistem</p>
+                        </div>
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-.bg-gradient-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-.bg-gradient-success {
-    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
-}
-.bg-gradient-danger {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-}
-.bg-gradient-warning {
-    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-}
-.bg-gradient-info {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-.hover-lift {
-    transition: all 0.3s ease;
-}
-.hover-lift:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-.hover-lift:hover span {
-    color: inherit;
-}
-</style>
 @endsection
