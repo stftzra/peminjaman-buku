@@ -215,7 +215,7 @@
 
                     @if(session('error'))
                         <div class="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg mb-4 flex items-center justify-between">
-                            <div class="flex items-center">
+                            <div class="flex items-cent=er">
                                 <i class="bi bi-exclamation-triangle mr-2"></i>
                                 <span>{{ session('error') }}</span>
                             </div>
